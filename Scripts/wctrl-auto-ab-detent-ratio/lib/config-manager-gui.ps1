@@ -626,7 +626,8 @@ $form.Controls.Add($lblDevice)
 
 $lblDetected = New-Object System.Windows.Forms.Label
 $lblDetected.Location = New-Object System.Drawing.Point(12, 48)
-$lblDetected.Size = New-Object System.Drawing.Size(520, 18)
+$lblDetected.Size = New-Object System.Drawing.Size(400, 18)
+$lblDetected.AutoEllipsis = $true
 $lblDetected.Text = 'Last detected: none'
 $lblDetected.Anchor = 'Top,Left,Right'
 $form.Controls.Add($lblDetected)
@@ -739,6 +740,8 @@ $form.Controls.Add($list)
 $script:currentPercent = $null
 $script:applied        = $null
 $script:detected       = $null
+# The name as the label shows it, which is also exactly what Copy copies.
+$script:detectedName   = 'none'
 
 $script:activeBack = [System.Drawing.Color]::FromArgb(198, 239, 206)
 $script:activeFore = [System.Drawing.Color]::FromArgb(0, 97, 0)
@@ -813,11 +816,13 @@ function Update-GroupLabel {
 function Update-DetectedLabel {
     if (-not $script:detected) {
         $lblDetected.ForeColor = [System.Drawing.Color]::DimGray
-        $lblDetected.Text = 'Last detected: none'
+        $script:detectedName = 'none'
+        $lblDetected.Text = "Last detected: $($script:detectedName)"
         return
     }
     $lblDetected.ForeColor = $script:activeFore
-    $text = "Last detected: $($script:detected.name)"
+    $script:detectedName = [string]$script:detected.name
+    $text = "Last detected: $($script:detectedName)"
     # A plain name hit is already obvious from the green row, so it adds nothing.
     # Anything else - the NONE fallback, or no NONE entry at all - is worth
     # spelling out, because then which row is green is not self-explanatory.
@@ -967,6 +972,15 @@ function Move-Selected {
     $ratios.Insert($to, $row)
     Update-List -SelectIndex $to
 }
+
+# Sits on the "Last detected" line, and is always there and always enabled.
+$btnCopy = New-Button 'Copy' 46 {
+    try { [System.Windows.Forms.Clipboard]::SetText($script:detectedName) }
+    catch {
+        [void][System.Windows.Forms.MessageBox]::Show($form, $_.Exception.Message, 'Could not copy', 'OK', 'Error')
+    }
+} 'Copy the last detected aircraft name'
+$btnCopy.Height = 24
 
 [void](New-Button 'Add' 92 {
     $r = Show-EntryDialog

@@ -55,7 +55,7 @@ These are not omissions. Do not "correct" them to a value below 100 without flyi
 The table covers **every official DCS module**, plus the A-4, Growler and Super Hornet
 community mods.
 
-That is **54 entries, not 54 aircraft.** A name is matched as a case-insensitive fragment of
+That is **55 entries, not 55 aircraft.** A name is matched as a case-insensitive fragment of
 the DCS aircraft name and carries no variant, so a single `F-14` row serves the F-14A, the
 F-14B and the F-14B (Upgrade). Variants only earn their own row when they need a genuinely
 different number, and the longest match wins, so adding `F-14A` later overrides `F-14` for
@@ -143,6 +143,7 @@ Past the notch is burner.
 
 | Entry | DCS unit name(s) | Ratio | Limit | Confidence |
 | --- | --- | --- | --- | --- |
+| `F-104G` | `F-104G` | 52 | AB gate | verified |
 | `F-14` | `F-14B`, `F-14A-135-GR`, `F-14A-95-GR`, `F-14A-135-GR-Early`, `F-14BU` | 54 | AB gate | carried |
 | `MiG-29` | `MiG-29A Fulcrum`, `MiG-29 Fulcrum` | 60 | AB gate | carried |
 | `F-4` | `F-4E-45MC` | 70 | AB gate | carried |

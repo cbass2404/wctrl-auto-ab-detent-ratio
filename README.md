@@ -128,7 +128,7 @@ community mods, so you may not need to change anything. The ratio is where the n
 as a percentage of throttle travel, and it always means the same thing: the last power you
 can hold indefinitely.
 
-That coverage is **54 entries**, not 54 aircraft. Entries are matched as name fragments and
+That coverage is **55 entries**, not 55 aircraft. Entries are matched as name fragments and
 carry no variant, so one `F-14` row covers the F-14A, the F-14B and the F-14B (Upgrade)
 without three rows to keep in step. Add a variant of your own only when you actually want it
 flown differently.
@@ -142,12 +142,13 @@ number.
 
 | Aircraft    | Ratio |     | Aircraft | Ratio |     | Aircraft | Ratio |
 | ----------- | ----- | --- | -------- | ----- | --- | -------- | ----- |
-| `Mirage-F1` | 50    |     | `J-11`   | 75    |     | `EA-18`  | 82    |
-| `F-14`      | 54    |     | `Su-27`  | 75    |     | `F-5`    | 82    |
-| `MiG-29`    | 60    |     | `Su-33`  | 75    |     | `FA-18`  | 82    |
-| `F-4`       | 70    |     | `Su-34`  | 75    |     | `M-2000` | 89    |
-| `F-15E`     | 75    |     | `F-15C`  | 79    |     | `JF-17`  | 91    |
-| `F-16`      | 75    |     | `AJS37`  | 81    |     | `MiG-21` | 91    |
+| `Mirage-F1` | 50    |     | `J-11`   | 75    |     | `F-5`    | 82    |
+| `F-104G`    | 52    |     | `Su-27`  | 75    |     | `FA-18`  | 82    |
+| `F-14`      | 54    |     | `Su-33`  | 75    |     | `M-2000` | 89    |
+| `MiG-29`    | 60    |     | `Su-34`  | 75    |     | `JF-17`  | 91    |
+| `F-4`       | 70    |     | `F-15C`  | 79    |     | `MiG-21` | 91    |
+| `F-15E`     | 75    |     | `AJS37`  | 81    |     |          |       |
+| `F-16`      | 75    |     | `EA-18`  | 82    |     |          |       |
 
 **Emergency power gate**, past the notch is on the clock: WEP, water injection, MW-50,
 boost cut-out, or a non-burner jet's short-time rating.
@@ -207,7 +208,8 @@ A row turns **green** when it is the one on the throttle right now: the row DCS 
 when it reported an aircraft, or the row you last hit **Activate** on, and in both cases
 only while that row's ratio is still what the throttle reports. **Restore Default** leaves
 nothing green, because no row from the table is applied any more. The line above the table
-names the module DCS last reported, or says `none` when DCS is not running. The window
+names the module DCS last reported, or says `none` when DCS is not running. **Copy** beside
+it puts that name on the clipboard, ready to paste when you **Add** a new aircraft. The window
 reads the throttle when it opens, after **Activate**, and when you hit **Refresh**, so if
 you leave it open while switching aircraft, hit **Refresh** to catch up.
 
@@ -425,7 +427,7 @@ of the same hardware.
 Run `lib\helper.ps1 -Devices` to see what is attached and what the filter allows:
 
 ```
-* WinWing Orion Throttle Base: match = [Orion Throttle Base], throttlePid = 0, 55 ratios
+* WinWing Orion Throttle Base: match = [Orion Throttle Base], throttlePid = 0, 56 ratios
 MATCH  0xBD64  WINCTRL Orion Throttle Base II + F15EX HANDLE L + F15EX HANDLE R
   -    0xBF05  WINCTRL CarrierAce PTO 2
   -    0xBB36  WINCTRL 32 MCDU CAPTAIN
